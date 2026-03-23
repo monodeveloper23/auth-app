@@ -1,0 +1,352 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ========================================
+   Centralized Design System Variables
+
+   These are CSS custom properties (variables).
+   They let us change colors/spacing in one place
+   and it updates everywhere automatically.
+   ======================================== */
+
+:root {
+    /* Main brand colors - blue for login, green for register */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-shadow: rgba(37, 99, 235, 0.25);
+
+    --color-secondary: #10b981;
+    --color-secondary-hover: #059669;
+    --color-secondary-shadow: rgba(16, 185, 129, 0.25);
+
+    /* Status colors - used for success/error messages */
+    --color-success: #22c55e;
+    --color-success-bg: #d1fae5;
+    --color-success-text: #065f46;
+
+    --color-error: #ef4444;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #991b1b;
+
+    --color-warning: #f59e0b;
+    --color-warning-bg: #fef3c7;
+    --color-warning-text: #92400e;
+
+    /* Neutral colors - backgrounds and text */
+    --bg-page: #f3f4f6;        /* Light gray page background */
+    --bg-card: #ffffff;        /* White card background */
+    --text-primary: #111827;   /* Main text color (almost black) */
+    --text-secondary: #374151; /* Secondary text (dark gray) */
+    --text-muted: #6b7280;     /* Muted text (medium gray) */
+    --border-color: #d1d5db;   /* Input borders */
+
+    /* Spacing Scale - keeps spacing consistent across the app */
+    --space-xs: 0.25rem;  /* 4px - tiny gaps */
+    --space-sm: 0.5rem;   /* 8px - small gaps */
+    --space-md: 1rem;     /* 16px - standard gaps */
+    --space-lg: 1.5rem;   /* 24px - bigger gaps */
+    --space-xl: 2rem;     /* 32px - large gaps */
+    --space-2xl: 2.5rem;  /* 40px - extra large gaps */
+
+    /* Typography Scale - keeps text sizes consistent */
+    --text-xs: 0.75rem;   /* 12px - very small */
+    --text-sm: 0.875rem;  /* 14px - small text */
+    --text-base: 1rem;    /* 16px - normal text */
+    --text-lg: 1.125rem;  /* 18px - large text */
+    --text-xl: 1.25rem;   /* 20px - extra large */
+    --text-2xl: 1.5rem;   /* 24px - headings */
+    --text-3xl: 2rem;     /* 32px - big headings */
+
+    /* Layout - card sizing */
+    --card-max-width: 560px;   /* Cards won't get wider than this */
+    --card-padding: 32px;      /* Space inside cards */
+    --card-radius: 16px;       /* Rounded corners on cards */
+
+    /* Effects - shadows for depth */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);    /* Subtle shadow */
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);     /* Medium shadow */
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.12);  /* Card shadow */
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);   /* Big shadow */
+
+    /* Transitions - smooth animations */
+    --transition-fast: 0.1s ease;  /* Quick feedback (button clicks) */
+    --transition-base: 0.15s ease; /* Standard transitions */
+    --transition-slow: 0.3s ease;  /* Slower effects */
+
+    /* Form Elements - inputs and buttons */
+    --input-padding: 10px;
+    --input-radius: 8px;
+    --button-padding: 12px 22px;
+    --button-radius: 10px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg-page);
+    color: var(--text-primary);
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+}
+
+.card {
+    width: min(92vw, var(--card-max-width));
+    background: var(--bg-card);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-lg);
+    padding: var(--card-padding);
+    text-align: center;
+}
+
+.title {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--text-3xl);
+    color: var(--text-primary);
+}
+
+.subtitle {
+    margin: 0 0 var(--space-lg);
+    color: var(--text-muted);
+    font-size: var(--text-base);
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+.btn {
+    border: none;
+    border-radius: var(--button-radius);
+    padding: var(--button-padding);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-base);
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-login {
+    background: var(--color-primary);
+}
+
+.btn-login:hover {
+    box-shadow: 0 10px 20px var(--color-primary-shadow);
+}
+
+.btn-register {
+    background: var(--color-secondary);
+}
+
+.btn-register:hover {
+    box-shadow: 0 10px 20px var(--color-secondary-shadow);
+}
+
+.small {
+    margin-top: var(--space-lg);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.details {
+    margin: var(--space-sm) 0;
+    text-align: left;
+    color: var(--text-secondary);
+}
+
+.dashboard-grid {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    text-align: left;
+}
+
+.info-card,
+.feed-card {
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: var(--space-lg);
+    text-align: left;
+}
+
+.info-card h2,
+.feed-card h2 {
+    margin: 0 0 var(--space-sm);
+    color: var(--text-primary);
+    font-size: var(--text-lg);
+}
+
+.stat {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.info-text,
+.feed-text {
+    margin: var(--space-sm) 0 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.info-list,
+.tag-list {
+    margin: var(--space-sm) 0 0;
+    padding-left: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.info-list li,
+.tag-list li {
+    margin-top: var(--space-xs);
+}
+
+.info-list span {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.feed-card {
+    margin-top: var(--space-xl);
+}
+
+.feed-list {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.feed-item {
+    padding: var(--space-md);
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.feed-item h3 {
+    margin: 0 0 var(--space-sm);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+}
+
+.feed-item p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.alert {
+    margin: 0 0 var(--space-md);
+    padding: 12px 14px;
+    border-radius: var(--input-radius);
+    text-align: left;
+}
+
+.alert.success {
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+.alert.error {
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
+}
+
+.field-error {
+    margin-top: var(--space-xs);
+    color: var(--color-error-text);
+    font-size: var(--text-sm);
+}
+
+input[type='email'],
+input[type='password'],
+input[type='text'] {
+    width: 100%;
+    max-width: 100%;
+    padding: var(--input-padding);
+    border: 1px solid var(--border-color);
+    border-radius: var(--input-radius);
+    margin-top: var(--space-xs);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='text']:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-shadow);
+}
+
+label {
+    display: block;
+    margin-top: var(--space-md);
+    text-align: left;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+form {
+    text-align: left;
+}
+
+button[type='submit'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--button-radius);
+    padding: var(--button-padding);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    transition: background-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-fast);
+    font-weight: 600;
+}
+
+button[type='submit']:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 10px 20px var(--color-primary-shadow);
+}
+
+button[type='submit']:active {
+    transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+    .card {
+        width: min(94vw, 860px);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
